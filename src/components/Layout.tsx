@@ -6,10 +6,9 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="group flex items-center gap-2.5" aria-label="House Cash Buyer home">
       <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff5a1f" /><stop offset="1" stopColor="#e0287d" /></linearGradient></defs>
-        <rect width="32" height="32" rx="9" fill="url(#lg)" />
+        <rect width="32" height="32" rx="9" fill="#f26419" />
         <path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
-        <path d="M13.5 24v-5h5v5" fill="none" stroke="#ffc531" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d="M13.5 24v-5h5v5" fill="none" stroke="#0d1b3e" strokeWidth="2.2" strokeLinejoin="round" />
       </svg>
       <span className={`font-display font-extrabold text-[1.3rem] leading-none tracking-tight ${light ? "text-white" : "text-ink"}`}>
         House Cash Buyer
@@ -31,7 +30,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <a href={site.phoneHref} className="hidden items-center gap-2 rounded-full bg-mint/10 px-4 py-2 text-[0.95rem] font-bold text-mint md:flex">
+          <a href={site.phoneHref} className="hidden items-center gap-2 px-2 py-2 text-[0.95rem] font-bold text-ink md:flex">
             <PhoneIcon />
             {site.phone}
           </a>
@@ -73,8 +72,7 @@ export function PhoneIcon({ className = "h-4 w-4" }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="mt-auto bg-ink text-white/70">
-      <div className="h-1.5 bg-gradient-to-r from-sun via-brass to-berry" />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-12 lg:px-8">
+            <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-12 lg:px-8">
         <div className="md:col-span-4">
           <Logo light />
           <p className="mt-5 max-w-sm leading-relaxed">

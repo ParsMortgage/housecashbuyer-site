@@ -6,17 +6,17 @@
 }
 
 @theme {
-  --color-ink: #0b1640;
-  --color-ink-soft: #3b4670;
+  --color-ink: #0d1b3e;
+  --color-ink-soft: #4a5578;
   --color-cream: #ffffff;
-  --color-sand: #fff4ea;
-  --color-line: #e7e9f2;
-  --color-brass: #ff5a1f;
-  --color-brass-dark: #d4400a;
-  --color-royal: #1d4ed8;
-  --color-sky: #e8f0ff;
-  --color-sun: #ffc531;
-  --color-mint: #10b981;
+  --color-sand: #f7f5f2;
+  --color-line: #e7e8ee;
+  --color-brass: #f26419;
+  --color-brass-dark: #c94e0c;
+  --color-royal: #1f3a8a;
+  --color-sky: #eef3ff;
+  --color-sun: #ffb020;
+  --color-mint: #12a150;
   --color-berry: #e0287d;
 }
 
@@ -29,13 +29,13 @@ details > summary::-webkit-details-marker {
 }
 
 .eyebrow {
-  @apply inline-flex items-center gap-2 rounded-full bg-brass/10 px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-brass-dark uppercase;
+  @apply text-sm font-bold tracking-wide text-brass;
 }
 
 .text-gradient {
-  @apply bg-gradient-to-r from-sun via-brass to-berry bg-clip-text text-transparent;
+  @apply text-brass;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brass to-berry px-7 py-3.5 font-bold text-white shadow-lg shadow-brass/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brass/40;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brass px-7 py-3.5 font-bold text-white shadow-md shadow-brass/25 transition hover:bg-brass-dark;
 }

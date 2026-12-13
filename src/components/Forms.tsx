@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { submitSeller, submitContact, type FormState } from "@/app/actions";
 import { cities } from "@/lib/cities";
 
@@ -60,22 +60,9 @@ function CitySelect({ defaultCity }: { defaultCity?: string }) {
   );
 }
 
-export function SellerForm({ defaultCity, source }: { defaultCity?: string; source?: string }) {
-  const [state, action, pending] = useActionState(submitSeller, init);
-  if (state.ok) return <Status state={state} />;
-  const v = state.values ?? {};
+function Details({ v, defaultCity }: { v: Record<string, string>; defaultCity?: string }) {
   return (
-    <form action={action} className="relative space-y-3">
-      <Honeypot />
-      <input type="hidden" name="source" value={source ?? "website"} />
-      <div>
-        <label className={label} htmlFor="s-address">Property address *</label>
-        <input id="s-address" name="address" defaultValue={v.address} required className={input} placeholder="123 Main St" autoComplete="street-address" />
-      </div>
-      <div>
-        <label className={label} htmlFor="s-city">City</label>
-        <CitySelect defaultCity={v.city ?? defaultCity} />
-      </div>
+    <>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className={label} htmlFor="s-name">Full name *</label>
@@ -86,9 +73,15 @@ export function SellerForm({ defaultCity, source }: { defaultCity?: string; sour
           <input id="s-phone" name="phone" defaultValue={v.phone} type="tel" required className={input} autoComplete="tel" />
         </div>
       </div>
-      <div>
-        <label className={label} htmlFor="s-email">Email</label>
-        <input id="s-email" name="email" defaultValue={v.email} type="email" className={input} autoComplete="email" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label className={label} htmlFor="s-email">Email</label>
+          <input id="s-email" name="email" defaultValue={v.email} type="email" className={input} autoComplete="email" />
+        </div>
+        <div>
+          <label className={label} htmlFor="s-city">City</label>
+          <CitySelect defaultCity={v.city ?? defaultCity} />
+        </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -112,9 +105,87 @@ export function SellerForm({ defaultCity, source }: { defaultCity?: string; sour
           </select>
         </div>
       </div>
+    </>
+  );
+}
+
+export function SellerForm({ defaultCity, source }: { defaultCity?: string; source?: string }) {
+  const [state, action, pending] = useActionState(submitSeller, init);
+  if (state.ok) return <Status state={state} />;
+  const v = state.values ?? {};
+  return (
+    <form action={action} className="relative space-y-3">
+      <Honeypot />
+      <input type="hidden" name="source" value={source ?? "website"} />
+      <div>
+        <label className={label} htmlFor="s-address">Property address *</label>
+        <input id="s-address" name="address" defaultValue={v.address} required className={input} placeholder="123 Main St" autoComplete="street-address" />
+      </div>
+      <Details v={v} defaultCity={defaultCity} />
       <Status state={state} />
       <Submit pending={pending}>Get my cash offer →</Submit>
       <p className="text-center text-xs text-ink-soft/60">No obligation. Your information stays private.</p>
+    </form>
+  );
+}
+
+/** Two-step hero form: address first, then contact details. */
+export function AddressOfferForm({ defaultCity, source }: { defaultCity?: string; source?: string }) {
+  const [state, action, pending] = useActionState(submitSeller, init);
+  const [open, setOpen] = useState(false);
+  const address = useRef<HTMLInputElement>(null);
+  if (state.ok)
+    return (
+      <div className="rounded-2xl bg-white p-6 text-left shadow-2xl">
+        <Status state={state} />
+      </div>
+    );
+  const v = state.values ?? {};
+  const expanded = open || !!state.message;
+  return (
+    <form action={action} className="relative w-full text-left">
+      <Honeypot />
+      <input type="hidden" name="source" value={source ?? "website"} />
+      <div className="flex flex-col gap-2 rounded-xl bg-white p-2 shadow-2xl shadow-black/25 sm:flex-row">
+        <label htmlFor="h-address" className="sr-only">Property address</label>
+        <div className="flex flex-1 items-center gap-3 px-4">
+          <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none text-brass" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" strokeLinejoin="round" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          <input
+            ref={address}
+            id="h-address"
+            name="address"
+            defaultValue={v.address}
+            required
+            placeholder="Enter your home address"
+            autoComplete="street-address"
+            className="w-full bg-transparent py-3 text-base text-ink placeholder:text-ink-soft/60 focus:outline-none"
+          />
+        </div>
+        {!expanded && (
+          <button
+            type="button"
+            onClick={() => {
+              if (!address.current?.value.trim()) return address.current?.reportValidity();
+              setOpen(true);
+              setTimeout(() => document.getElementById("s-name")?.focus(), 50);
+            }}
+            className="btn-primary whitespace-nowrap !rounded-lg"
+          >
+            Get my cash offer
+          </button>
+        )}
+      </div>
+      {expanded && (
+        <div className="mt-3 space-y-3 rounded-xl bg-white p-5 shadow-2xl shadow-black/25 sm:p-6">
+          <p className="font-display text-lg font-bold text-ink">Almost done. Where should we send your offer?</p>
+          <Details v={v} defaultCity={defaultCity} />
+          <Status state={state} />
+          <Submit pending={pending}>Send me my cash offer</Submit>
+        </div>
+      )}
     </form>
   );
 }

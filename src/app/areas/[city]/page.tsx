@@ -71,7 +71,7 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
               ))}
             </ul>
             <p className="mb-6 mt-12 font-display font-extrabold text-2xl text-ink">Common reasons homeowners sell to us</p>
-            <Situations />
+            <Situations cols={2} />
           </div>
         </div>
       </section>

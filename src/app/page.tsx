@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { SellerHero } from "@/components/Hero";
 import { Photo } from "@/components/Photo";
-import { Section, Heading, Steps, Situations, Comparison, Faq, CtaBand, JsonLd } from "@/components/Sections";
+import { Section, Heading, Steps, Situations, Comparison, Faq, CtaBand, JsonLd, Icon } from "@/components/Sections";
+import { PhoneIcon } from "@/components/Layout";
+import { site } from "@/lib/site";
 import { cities } from "@/lib/cities";
 import { sellerFaq } from "@/lib/faq";
 
@@ -10,94 +12,141 @@ export default function Home() {
   return (
     <>
       <SellerHero
-        title="Sell your house"
-        highlight="for cash, fast."
-        intro="We buy homes in any condition across Toronto and Southern Ontario. Get a fair cash offer in 24 hours, skip the repairs and showings, and close on the date that suits you."
+        title="Sell your house for cash."
+        highlight="On your terms."
+        intro="We buy homes in any condition across Toronto and Southern Ontario. Get a fair cash offer in 24 hours and close on the date that suits you. No repairs, no showings, no commissions."
         source="home"
       />
 
       <Section>
-        <div className="grid items-end gap-10 lg:grid-cols-2">
-          <Heading eyebrow="How it works" title="Three simple steps. No surprises." />
-          <p className="mb-14 max-w-md text-lg leading-relaxed text-ink-soft lg:justify-self-end">
-            No listing, no staging and no waiting on a buyer&apos;s financing. Just a clear offer and a closing date you choose.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <Heading eyebrow="Homes we buy" title="Any type of home, in any condition" intro="Detached, semi, townhouse or condo. Move-in ready or in need of a full gut. We make a cash offer either way." />
         </div>
-        <Steps />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { p: "brick" as const, t: "Detached homes", b: "Bungalows, two-storeys and backsplits." },
+            { p: "street" as const, t: "Semis and townhouses", b: "Freehold or condo townhomes." },
+            { p: "condo" as const, t: "Condos", b: "Apartments and lofts, any floor." },
+            { p: "porch" as const, t: "Fixer-uppers and estates", b: "Dated, damaged or inherited homes." },
+          ].map((c) => (
+            <Link key={c.t} href="/#offer" className="group overflow-hidden rounded-xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10">
+              <div className="overflow-hidden">
+                <Photo name={c.p} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] w-full transition duration-500 group-hover:scale-105" />
+              </div>
+              <div className="p-5">
+                <p className="font-display text-lg font-extrabold text-ink">{c.t}</p>
+                <p className="mt-1 text-sm text-ink-soft">{c.b}</p>
+                <p className="mt-4 text-sm font-bold text-brass">Get an offer →</p>
+              </div>
+            </Link>
+          ))}
+        </div>
       </Section>
 
-      <section className="bg-gradient-to-b from-sand to-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+      <Section className="bg-sand">
+        <Heading eyebrow="How it works" title="Sold in three simple steps" intro="No listing, no staging and no waiting on a buyer's financing. Just a clear offer and a closing date you choose." center />
+        <Steps />
+        <div className="mt-14 text-center">
+          <Link href="/#offer" className="btn-primary">Start with your address →</Link>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid items-center gap-14 lg:grid-cols-2">
           <div className="relative">
-            <div className="absolute -left-4 -top-4 h-full w-full rounded-[2rem] bg-gradient-to-br from-sun to-brass" />
-            <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-              <Photo name="brick" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] w-full" />
+            <div className="overflow-hidden rounded-xl">
+              <Photo name="moving" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[5/4] w-full" />
             </div>
-            <div className="absolute -bottom-6 right-6 rounded-2xl bg-white px-5 py-4 shadow-xl">
-              <p className="font-display text-3xl font-extrabold text-mint">100%</p>
-              <p className="text-sm font-semibold text-ink-soft">as-is, no repairs</p>
+            <div className="absolute -bottom-6 left-6 right-6 flex items-center gap-4 rounded-xl bg-white p-4 shadow-xl shadow-ink/10 sm:left-auto sm:right-8 sm:w-72">
+              <span className="grid h-12 w-12 flex-none place-items-center rounded-full bg-mint/10 text-mint"><Icon name="shield" /></span>
+              <p className="text-sm text-ink-soft"><span className="block font-bold text-ink">Cash, no financing risk</span>Your sale can&apos;t fall through on a mortgage.</p>
             </div>
           </div>
           <div>
-            <p className="eyebrow">Any home, any situation</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
-              Life doesn&apos;t wait for the market. <span className="text-brass">Neither do we.</span>
-            </h2>
-            <p className="mb-10 mt-5 text-lg leading-relaxed text-ink-soft">
-              Whatever is behind your decision to sell, we listen first and make it simple.
-            </p>
-            <Situations />
+            <p className="eyebrow">Why sellers choose us</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[2.9rem]">Move on with certainty, not guesswork.</h2>
+            <ul className="mt-8 space-y-6">
+              {[
+                { i: "tools" as const, t: "Sell as-is", b: "Leave the repairs, clean-out and staging to us. We buy the home exactly as it is." },
+                { i: "dollar" as const, t: "Keep more of your money", b: "No agent commissions and no hidden fees. We cover our own costs." },
+                { i: "calendar" as const, t: "Close when you're ready", b: "As soon as 14 days, or later if you need time. You pick the date." },
+              ].map((x) => (
+                <li key={x.t} className="flex gap-4">
+                  <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-brass/10 text-brass"><Icon name={x.i} /></span>
+                  <div>
+                    <p className="font-display text-lg font-extrabold text-ink">{x.t}</p>
+                    <p className="mt-1 leading-relaxed text-ink-soft">{x.b}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
-
-      <Section className="bg-sky">
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.4fr]">
-          <Heading
-            eyebrow="Compare"
-            title="A cash sale vs. a traditional listing"
-            intro="Listing works well for some homes. For many others, a direct sale saves months, money and stress."
-          />
-          <Comparison />
         </div>
       </Section>
 
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-ink via-[#14246b] to-royal text-white">
-        <div className="absolute -right-32 top-10 -z-10 h-96 w-96 rounded-full bg-berry/30 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:py-28 lg:grid-cols-2 lg:px-8">
-          <div className="overflow-hidden rounded-[2rem] shadow-2xl ring-4 ring-white/10">
-            <Photo name="kitchen" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full" />
+      <Section className="bg-sand">
+        <Heading eyebrow="Compare" title="Cash sale vs. a traditional listing" intro="Listing works well for some homes. For many others, a direct sale saves months, money and stress." center />
+        <Comparison />
+      </Section>
+
+      <Section>
+        <Heading eyebrow="Any home, any situation" title="Life doesn't wait for the market. Neither do we." intro="Whatever is behind your decision to sell, we listen first and make it simple." center />
+        <Situations />
+      </Section>
+
+      <section className="px-3 sm:px-4">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-xl bg-ink lg:grid-cols-2">
+          <div className="relative min-h-[300px] lg:min-h-[480px]">
+            <Photo name="kitchen" sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full" />
           </div>
-          <div className="lg:pl-8">
-            <p className="eyebrow !bg-white/10 !text-sun">What happens next</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
-              Every home we buy gets a <span className="text-gradient">second life.</span>
-            </h2>
+          <div className="px-8 pb-14 sm:px-12 lg:py-14 lg:pl-4">
+            <p className="eyebrow !text-sun">What happens next</p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-[2.9rem]">Every home we buy gets a second life.</h2>
             <p className="mt-6 text-lg leading-relaxed text-white/80">
-              After closing, we renovate with trusted local trades and bring the home back to the market, move-in ready for
-              the next family. That is why we can buy as-is: the repairs become our job, not yours.
+              After closing, we renovate with trusted local trades and bring the home back to the market, move-in ready for the
+              next family. That is why we can buy as-is: the repairs become our job, not yours.
             </p>
-            <Link href="/about" className="btn-primary mt-8">More about us →</Link>
+            <Link href="/about" className="mt-8 inline-flex items-center gap-2 font-bold text-sun hover:text-white">More about us →</Link>
           </div>
         </div>
       </section>
 
       <Section>
-        <Heading eyebrow="Areas we buy" title="Local to the GTA and Southern Ontario" center />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Heading eyebrow="Areas we buy" title="Local to the GTA and Southern Ontario" />
+          <Link href="/areas" className="mb-12 font-bold text-brass hover:text-brass-dark">See all areas →</Link>
+        </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {regions.map((r, i) => (
-            <div key={r} className="rounded-3xl bg-white p-6 shadow-lg shadow-ink/5 ring-1 ring-line">
-              <p className="flex items-center gap-3 font-display text-xl font-extrabold text-ink">
-                <span className={`h-3 w-3 rounded-full ${["bg-brass", "bg-royal", "bg-mint", "bg-berry"][i % 4]}`} />
-                {r}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
+          {[
+            { slug: "toronto", p: "toronto" as const },
+            { slug: "mississauga", p: "mississauga" as const },
+            { slug: "oakville", p: "oakville" as const },
+            { slug: "hamilton", p: "hamilton" as const },
+          ].map(({ slug, p }) => {
+            const c = cities.find((x) => x.slug === slug)!;
+            return (
+              <Link key={slug} href={`/areas/${slug}`} className="group relative isolate block overflow-hidden rounded-xl">
+                <Photo name={p} sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-[4/5] w-full transition duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="font-display text-2xl font-extrabold text-white">{c.name}</p>
+                  <p className="text-sm text-white/80">We buy houses in {c.name} →</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+        <div className="mt-12 grid gap-x-8 gap-y-8 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          {regions.map((r) => (
+            <div key={r}>
+              <p className="text-xs font-bold uppercase tracking-wider text-ink-soft/70">{r}</p>
+              <ul className="mt-2 space-y-1.5">
                 {cities
                   .filter((c) => c.region === r)
                   .map((c) => (
                     <li key={c.slug}>
-                      <Link href={`/areas/${c.slug}`} className="inline-block rounded-full bg-sky px-3.5 py-1.5 text-sm font-semibold text-royal transition hover:bg-royal hover:text-white">
-                        {c.name}
+                      <Link href={`/areas/${c.slug}`} className="text-sm font-semibold text-royal hover:text-brass">
+                        {c.name}, ON
                       </Link>
                     </li>
                   ))}
@@ -108,8 +157,11 @@ export default function Home() {
       </Section>
 
       <Section className="bg-sand">
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.6fr]">
-          <Heading eyebrow="FAQ" title="Questions sellers ask us" intro="Can't find your answer? Call us any time, we're happy to talk it through." />
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.7fr]">
+          <div>
+            <Heading eyebrow="FAQ" title="Questions sellers ask us" intro="Can't find your answer? Call us any time, we're happy to talk it through." />
+            <a href={site.phoneHref} className="-mt-4 inline-flex items-center gap-2 font-bold text-brass hover:text-brass-dark"><PhoneIcon /> {site.phone}</a>
+          </div>
           <Faq items={sellerFaq.slice(0, 6)} />
         </div>
       </Section>
