@@ -2,7 +2,7 @@
 
 import { deliverLead, type LeadKind } from "@/lib/leads";
 
-export type FormState = { ok: boolean; message: string };
+export type FormState = { ok: boolean; message: string; values?: Record<string, string> };
 
 const required: Record<LeadKind, string[]> = {
   seller: ["name", "phone", "address"],
@@ -23,18 +23,20 @@ async function handle(kind: LeadKind, formData: FormData): Promise<FormState> {
     const v = formData.get(key);
     if (typeof v === "string" && v.trim()) fields[key] = v.trim().slice(0, 2000);
   }
+  // Send the values back on errors so the form keeps what the visitor typed
+  const fail = (message: string): FormState => ({ ok: false, message, values: fields });
   const missing = required[kind].filter((k) => !fields[k]);
-  if (missing.length) return { ok: false, message: `Please fill in: ${missing.join(", ")}.` };
+  if (missing.length) return fail(`Please fill in: ${missing.join(", ")}.`);
   if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email))
-    return { ok: false, message: "Please enter a valid email address." };
+    return fail("Please enter a valid email address.");
   if (fields.phone && fields.phone.replace(/\D/g, "").length < 10)
-    return { ok: false, message: "Please enter a valid phone number." };
+    return fail("Please enter a valid phone number.");
 
   try {
     await deliverLead(kind, fields);
   } catch (e) {
     console.error("[lead] delivery failed", e);
-    return { ok: false, message: "Something went wrong. Please call or email us directly." };
+    return fail("Something went wrong. Please call or email us directly.");
   }
   return {
     ok: true,
