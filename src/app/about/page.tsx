@@ -20,7 +20,7 @@ export default function About() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-4 text-lg leading-relaxed text-slate-700">
-            <p>We buy houses directly from homeowners who want a fast, certain sale without repairs, showings or commissions. With the support of our investment partners, we pay cash and close on the seller&apos;s timeline.</p>
+            <p>We buy houses directly from homeowners who want a fast, certain sale without repairs, showings or commissions. We pay cash and close on the seller&apos;s timeline.</p>
             <p>After we buy, we renovate the home with trusted local contractors and bring it back to the market as a move-in-ready property. It is a model that helps sellers move on, gives buyers a better home and improves neighbourhoods across the region.</p>
           </div>
           <ul className="space-y-6">

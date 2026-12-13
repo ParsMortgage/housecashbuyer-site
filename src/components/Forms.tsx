@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { submitSeller, submitInvestor, submitContact, type FormState } from "@/app/actions";
+import { submitSeller, submitContact, type FormState } from "@/app/actions";
 import { cities } from "@/lib/cities";
 
 const init: FormState = { ok: false, message: "" };
@@ -113,74 +113,6 @@ export function SellerForm({ defaultCity, source }: { defaultCity?: string; sour
       <Status state={state} />
       <Submit pending={pending}>Get My Cash Offer</Submit>
       <p className="text-center text-xs text-slate-500">No obligation. Your information stays private.</p>
-    </form>
-  );
-}
-
-export function InvestorForm() {
-  const [state, action, pending] = useActionState(submitInvestor, init);
-  if (state.ok) return <Status state={state} />;
-  return (
-    <form action={action} className="relative space-y-3">
-      <Honeypot />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <label className={label} htmlFor="i-name">Full name *</label>
-          <input id="i-name" name="name" required className={input} autoComplete="name" />
-        </div>
-        <div>
-          <label className={label} htmlFor="i-phone">Phone *</label>
-          <input id="i-phone" name="phone" type="tel" required className={input} autoComplete="tel" />
-        </div>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <label className={label} htmlFor="i-email">Email *</label>
-          <input id="i-email" name="email" type="email" required className={input} autoComplete="email" />
-        </div>
-        <div>
-          <label className={label} htmlFor="i-city">Where are you based?</label>
-          <input id="i-city" name="city" className={input} placeholder="e.g. Toronto" />
-        </div>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <label className={label} htmlFor="i-capital">Capital you are considering</label>
-          <select id="i-capital" name="capital" className={input} defaultValue="">
-            <option value="">Select</option>
-            <option>Under $100,000</option>
-            <option>$100,000 to $250,000</option>
-            <option>$250,000 to $500,000</option>
-            <option>$500,000 to $1M</option>
-            <option>Over $1M</option>
-          </select>
-        </div>
-        <div>
-          <label className={label} htmlFor="i-involvement">Preferred involvement</label>
-          <select id="i-involvement" name="involvement" className={input} defaultValue="">
-            <option value="">Select</option>
-            <option>Passive capital partner</option>
-            <option>Joint venture on a specific deal</option>
-            <option>Private lending</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label className={label} htmlFor="i-experience">Real estate investing experience</label>
-        <select id="i-experience" name="experience" className={input} defaultValue="">
-          <option value="">Select</option>
-          <option>First investment</option>
-          <option>1 to 3 properties</option>
-          <option>4 or more properties</option>
-        </select>
-      </div>
-      <div>
-        <label className={label} htmlFor="i-notes">Anything else we should know?</label>
-        <textarea id="i-notes" name="notes" rows={3} className={input} />
-      </div>
-      <Status state={state} />
-      <Submit pending={pending}>Request Investor Information</Submit>
     </form>
   );
 }

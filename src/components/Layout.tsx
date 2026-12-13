@@ -79,12 +79,11 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-semibold text-white">Investors</p>
+          <p className="font-semibold text-white">Company</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/investors">Partner with us</Link></li>
-            <li><Link href="/investors#model">Our model</Link></li>
-            <li><Link href="/investors#inquire">Investor inquiry</Link></li>
             <li><Link href="/about">About us</Link></li>
+            <li><Link href="/areas">Areas we buy</Link></li>
+            <li><Link href="/privacy">Privacy policy</Link></li>
           </ul>
         </div>
         <div>
@@ -102,11 +101,6 @@ export function Footer() {
           <p>
             House Cash Buyer purchases properties directly as a principal buyer and is not a real estate brokerage.
             We encourage every seller to get independent legal advice before signing any agreement.
-          </p>
-          <p>
-            Information on this site about investing is general in nature and is not an offer to sell, or a
-            solicitation of an offer to buy, any security. Any investment opportunity is made only through proper
-            documentation and in compliance with applicable Ontario securities laws.
           </p>
           <p>
             © <Year /> House Cash Buyer · <Link href="/privacy">Privacy Policy</Link>

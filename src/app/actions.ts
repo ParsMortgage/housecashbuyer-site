@@ -6,13 +6,11 @@ export type FormState = { ok: boolean; message: string };
 
 const required: Record<LeadKind, string[]> = {
   seller: ["name", "phone", "address"],
-  investor: ["name", "email", "phone"],
   contact: ["name", "email", "message"],
 };
 
 const allowed: Record<LeadKind, string[]> = {
   seller: ["name", "phone", "email", "address", "city", "condition", "timeline", "notes", "source"],
-  investor: ["name", "email", "phone", "city", "capital", "involvement", "experience", "notes"],
   contact: ["name", "email", "phone", "message"],
 };
 
@@ -49,9 +47,6 @@ async function handle(kind: LeadKind, formData: FormData): Promise<FormState> {
 
 export async function submitSeller(_: FormState, fd: FormData) {
   return handle("seller", fd);
-}
-export async function submitInvestor(_: FormState, fd: FormData) {
-  return handle("investor", fd);
 }
 export async function submitContact(_: FormState, fd: FormData) {
   return handle("contact", fd);

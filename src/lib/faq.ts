@@ -9,9 +9,3 @@ export const sellerFaq = [
   { q: "What areas do you buy in?", a: "We focus on the Greater Toronto Area and Southern Ontario, including Toronto, Peel, York, Durham and Halton regions, Hamilton, Barrie, Kitchener-Waterloo and Niagara." },
 ];
 
-export const investorFaq = [
-  { q: "Who can invest with House Cash Buyer?", a: "Investment opportunities are generally available to accredited investors and others who qualify under an exemption from Ontario securities law. We will confirm eligibility before sharing any specific opportunity." },
-  { q: "What is the typical hold period?", a: "Most buy, renovate and resell projects are planned for 4 to 9 months from purchase to sale, depending on the scope of renovation and the market." },
-  { q: "How is my capital protected?", a: "Structures vary by deal and may include registered security on title, joint venture agreements or corporate ownership. Each opportunity comes with documentation you can review with your own lawyer and advisor." },
-  { q: "What returns can I expect?", a: "Returns depend on the purchase price, renovation cost, holding costs and the sale price, and are never guaranteed. We share a detailed project budget and conservative projections for every deal." },
-];

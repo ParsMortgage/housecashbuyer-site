@@ -41,23 +41,6 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section>
-        <div className="grid items-center gap-10 rounded-3xl bg-slate-900 p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_1fr]">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-amber-400">For investors</p>
-            <h2 className="mt-2 text-3xl font-bold">Partner with us on Ontario real estate</h2>
-            <p className="mt-4 text-slate-300">
-              We source homes below market value, renovate them and resell them on the open market. Investors provide
-              capital and share in the results of each project.
-            </p>
-          </div>
-          <div className="lg:text-right">
-            <Link href="/investors" className="inline-block rounded-lg bg-amber-500 px-6 py-3 font-semibold text-slate-900 hover:bg-amber-400">
-              Learn about investing
-            </Link>
-          </div>
-        </div>
-      </Section>
 
       <Section className="bg-slate-50">
         <Heading eyebrow="FAQ" title="Questions sellers ask us" center />

@@ -6,14 +6,14 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact House Cash Buyer about selling your house for cash or investing with us in the GTA and Southern Ontario.",
+  description: "Contact House Cash Buyer about selling your house for cash in the GTA and Southern Ontario.",
   alternates: { canonical: "/contact" },
 };
 
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Talk to us" intro="Questions about selling or investing? Send us a message or give us a call." />
+      <PageHero eyebrow="Contact" title="Talk to us" intro="Questions about selling your house? Send us a message or give us a call." />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div className="space-y-6">

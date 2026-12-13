@@ -1,6 +1,6 @@
 import "server-only";
 
-export type LeadKind = "seller" | "investor" | "contact";
+export type LeadKind = "seller" | "contact";
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

@@ -16,9 +16,9 @@ export default function Privacy() {
         <div className="max-w-3xl space-y-5 leading-relaxed text-slate-700">
           <p>House Cash Buyer respects your privacy and handles personal information in line with Canada&apos;s Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
           <h2 className="pt-4 text-xl font-semibold text-slate-900">What we collect</h2>
-          <p>When you submit a form or contact us, we collect the information you provide, such as your name, phone number, email address, property address and details about your property or investment interests.</p>
+          <p>When you submit a form or contact us, we collect the information you provide, such as your name, phone number, email address, property address and details about your property.</p>
           <h2 className="pt-4 text-xl font-semibold text-slate-900">How we use it</h2>
-          <p>We use your information only to respond to your inquiry, prepare an offer, discuss investment opportunities you asked about, and keep records required by law. We do not sell your personal information.</p>
+          <p>We use your information only to respond to your inquiry, prepare an offer, and keep records required by law. We do not sell your personal information.</p>
           <h2 className="pt-4 text-xl font-semibold text-slate-900">Sharing</h2>
           <p>We may share information with service providers who help us operate (for example, email and hosting providers), and with lawyers and professionals involved in a transaction you take part in.</p>
           <h2 className="pt-4 text-xl font-semibold text-slate-900">Your choices</h2>
