@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header, Footer } from "@/components/Layout";
 import { JsonLd } from "@/components/Sections";
@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { cities } from "@/lib/cities";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["opsz"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,7 +44,7 @@ const orgLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-CA" className={`${inter.variable} ${fraunces.variable} h-full scroll-smooth antialiased`}>
+    <html lang="en-CA" className={`${inter.variable} ${jakarta.variable} h-full scroll-smooth antialiased`}>
       <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
         <JsonLd data={orgLd} />
         <Header />

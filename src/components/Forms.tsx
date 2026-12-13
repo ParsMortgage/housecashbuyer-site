@@ -38,7 +38,7 @@ function Submit({ pending, children }: { pending: boolean; children: React.React
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-full bg-ink px-6 py-4 text-base font-medium text-cream transition hover:bg-ink-soft disabled:opacity-60"
+      className="btn-primary w-full py-4 text-base disabled:opacity-60"
     >
       {pending ? "Sending…" : children}
     </button>

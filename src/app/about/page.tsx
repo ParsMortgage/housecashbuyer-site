@@ -28,7 +28,7 @@ export default function About() {
               <li key={v.t} className="flex gap-4">
                 <Check />
                 <div>
-                  <h2 className="font-serif text-xl text-ink">{v.t}</h2>
+                  <h2 className="font-display font-extrabold text-xl text-ink">{v.t}</h2>
                   <p className="mt-1 text-ink-soft/80">{v.b}</p>
                 </div>
               </li>

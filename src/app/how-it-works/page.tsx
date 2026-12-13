@@ -26,7 +26,7 @@ export default function HowItWorks() {
             <div key={d.t} className="flex gap-4 rounded-3xl bg-cream p-8 border border-line">
               <Check />
               <div>
-                <h3 className="font-serif text-xl text-ink">{d.t}</h3>
+                <h3 className="font-display font-extrabold text-xl text-ink">{d.t}</h3>
                 <p className="mt-2 text-ink-soft/80">{d.b}</p>
               </div>
             </div>

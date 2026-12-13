@@ -2,17 +2,22 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
-  --color-ink: #13251f;
-  --color-ink-soft: #2b3f38;
-  --color-cream: #faf7f2;
-  --color-sand: #f1ebe1;
-  --color-line: #e5ddd0;
-  --color-brass: #b8925a;
-  --color-brass-dark: #9a7643;
+  --color-ink: #0b1640;
+  --color-ink-soft: #3b4670;
+  --color-cream: #ffffff;
+  --color-sand: #fff4ea;
+  --color-line: #e7e9f2;
+  --color-brass: #ff5a1f;
+  --color-brass-dark: #d4400a;
+  --color-royal: #1d4ed8;
+  --color-sky: #e8f0ff;
+  --color-sun: #ffc531;
+  --color-mint: #10b981;
+  --color-berry: #e0287d;
 }
 
 html {
@@ -24,5 +29,13 @@ details > summary::-webkit-details-marker {
 }
 
 .eyebrow {
-  @apply text-xs font-semibold tracking-[0.18em] text-brass-dark uppercase;
+  @apply inline-flex items-center gap-2 rounded-full bg-brass/10 px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-brass-dark uppercase;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-sun via-brass to-berry bg-clip-text text-transparent;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brass to-berry px-7 py-3.5 font-bold text-white shadow-lg shadow-brass/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brass/40;
 }

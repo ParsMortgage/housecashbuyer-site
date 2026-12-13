@@ -18,7 +18,7 @@ export default function Areas() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {regions.map((r) => (
             <div key={r} className="rounded-2xl p-6 border border-line">
-              <h2 className="font-serif text-xl text-ink">{r}</h2>
+              <h2 className="font-display font-extrabold text-xl text-ink">{r}</h2>
               <ul className="mt-3 space-y-2">
                 {cities.filter((c) => c.region === r).map((c) => (
                   <li key={c.slug}>

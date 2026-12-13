@@ -13,12 +13,12 @@ export function Section({ children, className = "", id }: { children: ReactNode;
   );
 }
 
-export function Heading({ eyebrow, title, intro, center }: { eyebrow?: string; title: string; intro?: string; center?: boolean }) {
+export function Heading({ eyebrow, title, intro, center, light }: { eyebrow?: string; title: string; intro?: string; center?: boolean; light?: boolean }) {
   return (
     <div className={`mb-14 max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-3 font-serif text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl">{title}</h2>
-      {intro && <p className="mt-5 text-lg leading-relaxed text-ink-soft/80">{intro}</p>}
+      {eyebrow && <p className={`eyebrow ${light ? "!bg-white/10 !text-sun" : ""}`}>{eyebrow}</p>}
+      <h2 className={`mt-4 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl ${light ? "text-white" : "text-ink"}`}>{title}</h2>
+      {intro && <p className={`mt-5 text-lg leading-relaxed ${light ? "text-white/80" : "text-ink-soft"}`}>{intro}</p>}
     </div>
   );
 }
@@ -29,14 +29,23 @@ export const steps = [
   { title: "Close on your timeline", body: "Choose your date, as soon as 14 days or months away. Your lawyer handles closing and you are paid in full." },
 ];
 
+const stepTones = [
+  { badge: "from-brass to-berry", card: "bg-sand", bar: "bg-brass" },
+  { badge: "from-royal to-[#4f7cff]", card: "bg-sky", bar: "bg-royal" },
+  { badge: "from-mint to-[#34d399]", card: "bg-[#e7f8f1]", bar: "bg-mint" },
+];
+
 export function Steps() {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
+    <ol className="grid gap-6 md:grid-cols-3">
       {steps.map((s, i) => (
-        <li key={s.title} className="bg-cream p-8 sm:p-10">
-          <span className="font-serif text-6xl leading-none text-brass">0{i + 1}</span>
-          <h3 className="mt-6 font-serif text-2xl text-ink">{s.title}</h3>
-          <p className="mt-3 leading-relaxed text-ink-soft/80">{s.body}</p>
+        <li key={s.title} className={`relative overflow-hidden rounded-3xl p-8 transition hover:-translate-y-1 sm:p-10 ${stepTones[i].card}`}>
+          <span className={`grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br font-display text-3xl font-extrabold text-white shadow-lg ${stepTones[i].badge}`}>
+            {i + 1}
+          </span>
+          <h3 className="mt-7 font-display text-2xl font-extrabold text-ink">{s.title}</h3>
+          <p className="mt-3 leading-relaxed text-ink-soft">{s.body}</p>
+          <span className={`absolute inset-x-0 bottom-0 h-1.5 ${stepTones[i].bar}`} />
         </li>
       ))}
     </ol>
@@ -44,34 +53,46 @@ export function Steps() {
 }
 
 export const situations = [
-  "Inherited or estate property",
-  "Home needs major repairs",
-  "Behind on mortgage payments",
-  "Divorce or separation",
-  "Relocating for work",
-  "Tired landlord or difficult tenants",
-  "Downsizing or moving to care",
-  "Fire, water or mould damage",
-  "Vacant or hard-to-sell property",
+  { t: "Inherited or estate property", e: "🏡" },
+  { t: "Home needs major repairs", e: "🔨" },
+  { t: "Behind on mortgage payments", e: "💳" },
+  { t: "Divorce or separation", e: "🤝" },
+  { t: "Relocating for work", e: "📦" },
+  { t: "Tired landlord or difficult tenants", e: "🔑" },
+  { t: "Downsizing or moving to care", e: "🌿" },
+  { t: "Fire, water or mould damage", e: "💧" },
+  { t: "Vacant or hard-to-sell property", e: "📍" },
 ];
+
+const chipTones = ["bg-brass/10", "bg-royal/10", "bg-mint/10", "bg-sun/20", "bg-berry/10"];
 
 export function Situations() {
   return (
-    <ul className="grid gap-x-10 sm:grid-cols-2">
-      {situations.map((s) => (
-        <li key={s} className="flex items-center gap-4 border-b border-line py-4 text-[1.05rem] text-ink">
-          <Check />
-          {s}
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {situations.map((s, i) => (
+        <li key={s.t} className="flex items-center gap-3 rounded-2xl bg-white p-3 pr-4 font-semibold text-ink shadow-sm ring-1 ring-line">
+          <span className={`grid h-11 w-11 flex-none place-items-center rounded-xl text-xl ${chipTones[i % chipTones.length]}`} aria-hidden="true">
+            {s.e}
+          </span>
+          {s.t}
         </li>
       ))}
     </ul>
   );
 }
 
-export function Check({ className = "h-5 w-5 flex-none text-brass" }: { className?: string }) {
+export function Check({ className = "h-5 w-5 flex-none text-mint" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
       <path d="m4.5 10.5 3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Cross() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4 flex-none text-berry/70" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
+      <path d="m6 6 8 8M14 6l-8 8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -86,43 +107,46 @@ const compareRows: [string, string, string][] = [
 
 export function Comparison() {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[620px] text-left">
-        <thead>
-          <tr className="border-b border-ink/80">
-            <th className="py-4 pr-6 text-sm font-medium text-ink-soft/70"></th>
-            <th className="py-4 pr-6 font-serif text-xl font-normal text-ink">House Cash Buyer</th>
-            <th className="py-4 font-serif text-xl font-normal text-ink-soft/60">Traditional listing</th>
-          </tr>
-        </thead>
-        <tbody>
-          {compareRows.map(([k, a, b]) => (
-            <tr key={k} className="border-b border-line">
-              <td className="py-5 pr-6 text-sm font-medium uppercase tracking-wider text-ink-soft/70">{k}</td>
-              <td className="py-5 pr-6 text-ink">
-                <span className="flex items-center gap-3"><Check />{a}</span>
-              </td>
-              <td className="py-5 text-ink-soft/60">{b}</td>
-            </tr>
+    <div className="grid gap-5 sm:grid-cols-2">
+      <div className="relative rounded-3xl bg-gradient-to-br from-royal to-ink p-7 text-white shadow-2xl shadow-royal/30">
+        <span className="absolute -top-3 right-6 rounded-full bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink">Best for most</span>
+        <p className="font-display text-2xl font-extrabold">House Cash Buyer</p>
+        <ul className="mt-6 space-y-5">
+          {compareRows.map(([k, a]) => (
+            <li key={k}>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/60">{k}</p>
+              <p className="mt-1 flex items-center gap-2.5 font-semibold"><Check className="h-5 w-5 flex-none text-[#5eead4]" />{a}</p>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ul>
+      </div>
+      <div className="rounded-3xl bg-white p-7 ring-1 ring-line">
+        <p className="font-display text-2xl font-extrabold text-ink-soft">Traditional listing</p>
+        <ul className="mt-6 space-y-5">
+          {compareRows.map(([k, , b]) => (
+            <li key={k}>
+              <p className="text-xs font-bold uppercase tracking-wider text-ink-soft/60">{k}</p>
+              <p className="mt-1 flex items-center gap-2.5 text-ink-soft"><Cross />{b}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="border-t border-line">
+    <div className="space-y-3">
       {items.map((f) => (
-        <details key={f.q} className="group border-b border-line py-6">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-serif text-xl text-ink">
+        <details key={f.q} className="group rounded-2xl bg-white p-6 ring-1 ring-line transition open:shadow-lg open:shadow-ink/5 open:ring-brass/40">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-lg font-bold text-ink">
             {f.q}
-            <span className="mt-1 grid h-7 w-7 flex-none place-items-center rounded-full border border-line text-brass-dark transition group-open:rotate-45">
+            <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-brass/10 text-lg font-bold text-brass-dark transition group-open:rotate-45 group-open:bg-brass group-open:text-white">
               +
             </span>
           </summary>
-          <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft/80">{f.a}</p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">{f.a}</p>
         </details>
       ))}
     </div>
@@ -139,17 +163,17 @@ export function CtaBand({
   photo?: PhotoKey;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink">
-      <Photo name={photo} className="absolute inset-0 -z-10 h-full w-full opacity-30" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />
-      <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-        <h2 className="max-w-2xl font-serif text-4xl leading-[1.1] text-cream sm:text-5xl">{title}</h2>
-        <p className="mt-5 max-w-xl text-lg text-cream/70">{body}</p>
+    <section className="px-5 py-16 lg:px-8">
+      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-brass via-berry to-royal px-8 py-16 sm:px-14 sm:py-20">
+        <Photo name={photo} className="absolute inset-0 -z-10 h-full w-full opacity-15 mix-blend-overlay" />
+        <div className="absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-sun/40 blur-3xl" />
+        <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">{title}</h2>
+        <p className="mt-5 max-w-xl text-lg text-white/90">{body}</p>
         <div className="mt-10 flex flex-wrap gap-4">
-          <Link href="/#offer" className="rounded-full bg-brass px-7 py-3.5 font-medium text-ink transition hover:bg-cream">
-            Get my cash offer
+          <Link href="/#offer" className="rounded-full bg-white px-7 py-3.5 font-bold text-ink shadow-xl transition hover:-translate-y-0.5">
+            Get my cash offer →
           </Link>
-          <a href={site.phoneHref} className="flex items-center gap-2 rounded-full border border-cream/30 px-7 py-3.5 font-medium text-cream transition hover:border-cream">
+          <a href={site.phoneHref} className="flex items-center gap-2 rounded-full bg-white/15 px-7 py-3.5 font-bold text-white ring-1 ring-white/40 backdrop-blur transition hover:bg-white/25">
             <PhoneIcon /> {site.phone}
           </a>
         </div>
@@ -160,17 +184,14 @@ export function CtaBand({
 
 export function PageHero({ eyebrow, title, intro, photo }: { eyebrow?: string; title: string; intro?: string; photo?: PhotoKey }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-line">
-      {photo && (
-        <>
-          <Photo name={photo} priority className="absolute inset-0 -z-10 h-full w-full" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cream via-cream/95 to-cream/40" />
-        </>
-      )}
+    <section className="relative isolate overflow-hidden bg-ink">
+      {photo && <Photo name={photo} priority className="absolute inset-0 -z-10 h-full w-full" />}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ink via-royal/85 to-ink/40" />
+      <div className="absolute -left-32 -top-32 -z-10 h-96 w-96 rounded-full bg-brass/30 blur-3xl" />
       <div className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] tracking-tight text-ink sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft/80">{intro}</p>}
+        {eyebrow && <p className="eyebrow !bg-white/10 !text-sun">{eyebrow}</p>}
+        <h1 className="mt-5 max-w-3xl font-display text-5xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl">{title}</h1>
+        {intro && <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{intro}</p>}
       </div>
     </section>
   );

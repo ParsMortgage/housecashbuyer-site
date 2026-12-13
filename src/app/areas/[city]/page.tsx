@@ -42,7 +42,8 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
   return (
     <>
       <SellerHero
-        title={`We buy houses for cash in ${city.name}`}
+        title="We buy houses for cash in"
+        highlight={city.name}
         intro={`${city.blurb} Get a fair cash offer in 24 hours, with no repairs, no showings and no commissions.`}
         city={city.name}
         source={`area:${city.slug}`}
@@ -63,13 +64,13 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
           </div>
           <div className="px-5 py-20 sm:px-12 sm:py-24 lg:px-16">
             <p className="eyebrow">{city.name} neighbourhoods</p>
-            <h2 className="mt-3 font-serif text-4xl leading-[1.1] tracking-tight text-ink">We buy across {city.name}</h2>
+            <h2 className="mt-3 font-display font-extrabold text-4xl leading-[1.1] tracking-tight text-ink">We buy across {city.name}</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
               {city.neighbourhoods.map((n) => (
                 <li key={n} className="rounded-full border border-ink/15 bg-cream px-4 py-1.5 text-sm text-ink">{n}</li>
               ))}
             </ul>
-            <p className="mb-6 mt-12 font-serif text-2xl text-ink">Common reasons homeowners sell to us</p>
+            <p className="mb-6 mt-12 font-display font-extrabold text-2xl text-ink">Common reasons homeowners sell to us</p>
             <Situations />
           </div>
         </div>
