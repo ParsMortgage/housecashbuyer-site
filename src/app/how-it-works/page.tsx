@@ -17,17 +17,17 @@ const details = [
 export default function HowItWorks() {
   return (
     <>
-      <PageHero eyebrow="How it works" title="Sell your house without the listing hassle" intro="A direct sale to House Cash Buyer is simple and transparent. Here is what to expect." />
+      <PageHero eyebrow="How it works" title="Sell your house without the listing hassle" intro="A direct sale to House Cash Buyer is simple and transparent. Here is what to expect." photo="keys" />
       <Section><Steps /></Section>
-      <Section className="bg-slate-50">
+      <Section className="bg-sand">
         <Heading title="What makes our process different" />
         <div className="grid gap-6 md:grid-cols-2">
           {details.map((d) => (
-            <div key={d.t} className="flex gap-4 rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+            <div key={d.t} className="flex gap-4 rounded-3xl bg-cream p-8 border border-line">
               <Check />
               <div>
-                <h3 className="font-semibold text-slate-900">{d.t}</h3>
-                <p className="mt-2 text-slate-600">{d.b}</p>
+                <h3 className="font-serif text-xl text-ink">{d.t}</h3>
+                <p className="mt-2 text-ink-soft/80">{d.b}</p>
               </div>
             </div>
           ))}

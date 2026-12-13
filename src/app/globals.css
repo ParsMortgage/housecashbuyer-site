@@ -1,9 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-ink: #13251f;
+  --color-ink-soft: #2b3f38;
+  --color-cream: #faf7f2;
+  --color-sand: #f1ebe1;
+  --color-line: #e5ddd0;
+  --color-brass: #b8925a;
+  --color-brass-dark: #9a7643;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
 }
 
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+.eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-brass-dark uppercase;
 }

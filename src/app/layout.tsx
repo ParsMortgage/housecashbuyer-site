@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Header, Footer } from "@/components/Layout";
 import { JsonLd } from "@/components/Sections";
 import { site } from "@/lib/site";
 import { cities } from "@/lib/cities";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["opsz"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -43,8 +44,8 @@ const orgLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-CA" className={`${geist.variable} h-full scroll-smooth antialiased`}>
-      <body className="flex min-h-full flex-col bg-white text-slate-800">
+    <html lang="en-CA" className={`${inter.variable} ${fraunces.variable} h-full scroll-smooth antialiased`}>
+      <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
         <JsonLd data={orgLd} />
         <Header />
         <main className="flex-1">{children}</main>

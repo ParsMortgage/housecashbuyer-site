@@ -12,8 +12,8 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/areas", label: "Areas We Buy" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/areas", label: "Areas we buy" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

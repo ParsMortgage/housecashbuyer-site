@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SellerHero } from "@/components/Hero";
+import { Photo } from "@/components/Photo";
 import { Section, Heading, Steps, Situations, Faq, CtaBand, JsonLd } from "@/components/Sections";
 import { cities, getCity } from "@/lib/cities";
 import { site } from "@/lib/site";
@@ -47,34 +48,49 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
         source={`area:${city.slug}`}
       />
       <Section>
-        <Heading eyebrow={city.name} title={`Selling your ${city.name} home, the simple way`} intro={`We are local cash buyers who know ${city.region}. Here is how a sale with us works.`} center />
+        <div className="grid items-end gap-10 lg:grid-cols-2">
+          <Heading eyebrow={city.name} title={`Selling your ${city.name} home, simplified`} />
+          <p className="mb-14 max-w-md text-lg leading-relaxed text-ink-soft/80 lg:justify-self-end">
+            We are local cash buyers who know {city.region}. Here is how a sale with us works.
+          </p>
+        </div>
         <Steps />
       </Section>
-      <Section className="bg-slate-50">
-        <Heading title={`${city.name} neighbourhoods we buy in`} />
-        <ul className="flex flex-wrap gap-2">
-          {city.neighbourhoods.map((n) => (
-            <li key={n} className="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200">{n}</li>
-          ))}
-        </ul>
-        <div className="mt-14">
-          <Heading title={`Common reasons ${city.name} homeowners sell to us`} />
-          <Situations />
-        </div>
-      </Section>
-      <Section>
-        <Heading eyebrow="FAQ" title={`Selling a house in ${city.name}: common questions`} center />
-        <div className="mx-auto max-w-3xl"><Faq items={faq} /></div>
-        <div className="mx-auto mt-12 max-w-3xl text-center">
-          <p className="text-sm font-semibold text-slate-500">We also buy houses in</p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            {others.map((c) => (
-              <Link key={c.slug} href={`/areas/${c.slug}`} className="rounded-full px-4 py-2 text-sm font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-50">{c.name}</Link>
-            ))}
+      <section className="bg-sand">
+        <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
+          <div className="relative min-h-[380px] lg:min-h-full">
+            <Photo name="porch" sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full" />
+          </div>
+          <div className="px-5 py-20 sm:px-12 sm:py-24 lg:px-16">
+            <p className="eyebrow">{city.name} neighbourhoods</p>
+            <h2 className="mt-3 font-serif text-4xl leading-[1.1] tracking-tight text-ink">We buy across {city.name}</h2>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {city.neighbourhoods.map((n) => (
+                <li key={n} className="rounded-full border border-ink/15 bg-cream px-4 py-1.5 text-sm text-ink">{n}</li>
+              ))}
+            </ul>
+            <p className="mb-6 mt-12 font-serif text-2xl text-ink">Common reasons homeowners sell to us</p>
+            <Situations />
           </div>
         </div>
+      </section>
+      <Section>
+        <div className="grid gap-16 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <Heading eyebrow="FAQ" title={`Selling a house in ${city.name}`} />
+            <p className="eyebrow !text-ink-soft/60">We also buy houses in</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {others.map((c) => (
+                <Link key={c.slug} href={`/areas/${c.slug}`} className="rounded-full border border-line px-4 py-1.5 text-sm text-ink transition hover:border-brass hover:text-brass-dark">
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Faq items={faq} />
+        </div>
       </Section>
-      <CtaBand title={`Get your ${city.name} cash offer today`} />
+      <CtaBand title={`Get your ${city.name} cash offer today.`} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

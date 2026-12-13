@@ -2,17 +2,16 @@ import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import { cities } from "@/lib/cities";
 
-export function Logo() {
+export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-700 text-white">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
-          <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M12 11v6m-2-4.5c0-.8.9-1.5 2-1.5s2 .6 2 1.4c0 1.9-4 1-4 2.8 0 .8.9 1.3 2 1.3s2-.6 2-1.5" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="text-lg leading-none">
-        House<span className="text-emerald-700">Cash</span>Buyer<span className="text-slate-400">.ca</span>
+    <Link href="/" className="group flex items-center gap-2.5" aria-label="House Cash Buyer home">
+      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
+        <rect width="32" height="32" rx="7" className={light ? "fill-cream" : "fill-ink"} />
+        <path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" className={light ? "stroke-ink" : "stroke-cream"} strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M13.5 24v-5h5v5" fill="none" className="stroke-brass" strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+      <span className={`font-serif text-[1.35rem] leading-none tracking-tight ${light ? "text-cream" : "text-ink"}`}>
+        House Cash Buyer
       </span>
     </Link>
   );
@@ -20,91 +19,103 @@ export function Logo() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
         <Logo />
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 lg:flex">
+        <nav className="hidden items-center gap-8 text-[0.95rem] text-ink-soft lg:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-emerald-700">
+            <Link key={n.href} href={n.href} className="transition hover:text-brass-dark">
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <a href={site.phoneHref} className="hidden text-sm font-semibold text-slate-900 sm:block">
+        <div className="flex items-center gap-4">
+          <a href={site.phoneHref} className="hidden items-center gap-2 text-[0.95rem] font-medium text-ink md:flex">
+            <PhoneIcon />
             {site.phone}
           </a>
-          <Link href="/#offer" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-amber-400">
-            Get Cash Offer
+          <Link
+            href="/#offer"
+            className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cream transition hover:bg-ink-soft"
+          >
+            Get my offer
           </Link>
         </div>
       </div>
-      <details className="border-t border-slate-100 lg:hidden">
-        <summary className="cursor-pointer list-none px-4 py-2 text-sm font-medium text-slate-700">Menu ▾</summary>
-        <nav className="grid gap-1 px-4 pb-3 text-sm">
+      <details className="border-t border-line/70 lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3 text-sm font-medium text-ink-soft">
+          Menu <span aria-hidden="true">＋</span>
+        </summary>
+        <nav className="grid gap-1 px-5 pb-4 text-[0.95rem]">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded px-2 py-2 hover:bg-slate-50">
+            <Link key={n.href} href={n.href} className="rounded-lg px-2 py-2.5 hover:bg-sand">
               {n.label}
             </Link>
           ))}
-          <a href={site.phoneHref} className="rounded px-2 py-2 font-semibold">Call {site.phone}</a>
+          <a href={site.phoneHref} className="rounded-lg px-2 py-2.5 font-medium">
+            Call {site.phone}
+          </a>
         </nav>
       </details>
     </header>
   );
 }
 
+export function PhoneIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+      <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="mt-auto bg-slate-900 text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <p className="text-lg font-bold text-white">House Cash Buyer</p>
-          <p className="mt-3 text-sm leading-relaxed">
-            We buy houses for cash across the Greater Toronto Area and Southern Ontario. Any condition, any situation.
+    <footer className="mt-auto bg-ink text-cream/70">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-12 lg:px-8">
+        <div className="md:col-span-4">
+          <Logo light />
+          <p className="mt-5 max-w-sm leading-relaxed">
+            A local, direct home buyer serving the Greater Toronto Area and Southern Ontario. Any condition, any situation.
           </p>
-          <p className="mt-4 text-sm">
-            <a href={site.phoneHref} className="font-semibold text-white">{site.phone}</a>
-            <br />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+          <p className="mt-6 space-y-1">
+            <a href={site.phoneHref} className="block font-serif text-2xl text-cream">{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="block hover:text-cream">{site.email}</a>
           </p>
         </div>
-        <div>
-          <p className="font-semibold text-white">Sellers</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/#offer">Get a cash offer</Link></li>
-            <li><Link href="/how-it-works">How it works</Link></li>
-            <li><Link href="/faq">FAQ</Link></li>
-            <li><Link href="/contact">Contact us</Link></li>
+        <div className="md:col-span-2">
+          <p className="eyebrow !text-brass">Sellers</p>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link href="/#offer" className="hover:text-cream">Get a cash offer</Link></li>
+            <li><Link href="/how-it-works" className="hover:text-cream">How it works</Link></li>
+            <li><Link href="/faq" className="hover:text-cream">FAQ</Link></li>
           </ul>
         </div>
-        <div>
-          <p className="font-semibold text-white">Company</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/about">About us</Link></li>
-            <li><Link href="/areas">Areas we buy</Link></li>
-            <li><Link href="/privacy">Privacy policy</Link></li>
+        <div className="md:col-span-2">
+          <p className="eyebrow !text-brass">Company</p>
+          <ul className="mt-4 space-y-2.5">
+            <li><Link href="/about" className="hover:text-cream">About us</Link></li>
+            <li><Link href="/contact" className="hover:text-cream">Contact</Link></li>
+            <li><Link href="/privacy" className="hover:text-cream">Privacy policy</Link></li>
           </ul>
         </div>
-        <div>
-          <p className="font-semibold text-white">Areas we buy</p>
-          <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+        <div className="md:col-span-4">
+          <p className="eyebrow !text-brass">Areas we buy</p>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
             {cities.slice(0, 12).map((c) => (
-              <li key={c.slug}><Link href={`/areas/${c.slug}`}>{c.name}</Link></li>
+              <li key={c.slug}><Link href={`/areas/${c.slug}`} className="hover:text-cream">{c.name}</Link></li>
             ))}
           </ul>
-          <Link href="/areas" className="mt-3 inline-block text-sm text-amber-400">All areas →</Link>
+          <Link href="/areas" className="mt-4 inline-block text-brass hover:text-cream">All areas →</Link>
         </div>
       </div>
-      <div className="border-t border-slate-800">
-        <div className="mx-auto max-w-6xl space-y-2 px-4 py-6 text-xs text-slate-400">
+      <div className="border-t border-cream/10">
+        <div className="mx-auto max-w-7xl space-y-2 px-5 py-7 text-xs leading-relaxed text-cream/45 lg:px-8">
           <p>
-            House Cash Buyer purchases properties directly as a principal buyer and is not a real estate brokerage.
-            We encourage every seller to get independent legal advice before signing any agreement.
+            House Cash Buyer purchases properties directly as a principal buyer and is not a real estate brokerage. We
+            encourage every seller to get independent legal advice before signing any agreement.
           </p>
-          <p>
-            © <Year /> House Cash Buyer · <Link href="/privacy">Privacy Policy</Link>
-          </p>
+          <p>© <Year /> House Cash Buyer · <Link href="/privacy" className="hover:text-cream">Privacy Policy</Link></p>
         </div>
       </div>
     </footer>

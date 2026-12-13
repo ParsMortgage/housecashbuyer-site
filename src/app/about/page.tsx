@@ -16,10 +16,10 @@ const values = [
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Local buyers who make selling simple" intro="House Cash Buyer is an Ontario-based real estate company focused on the Greater Toronto Area and Southern Ontario." />
+      <PageHero eyebrow="About us" title="Local buyers who make selling simple" intro="House Cash Buyer is an Ontario-based real estate company focused on the Greater Toronto Area and Southern Ontario." photo="porch" />
       <Section>
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="space-y-4 text-lg leading-relaxed text-slate-700">
+          <div className="space-y-4 text-lg leading-relaxed text-ink-soft">
             <p>We buy houses directly from homeowners who want a fast, certain sale without repairs, showings or commissions. We pay cash and close on the seller&apos;s timeline.</p>
             <p>After we buy, we renovate the home with trusted local contractors and bring it back to the market as a move-in-ready property. It is a model that helps sellers move on, gives buyers a better home and improves neighbourhoods across the region.</p>
           </div>
@@ -28,8 +28,8 @@ export default function About() {
               <li key={v.t} className="flex gap-4">
                 <Check />
                 <div>
-                  <h2 className="font-semibold text-slate-900">{v.t}</h2>
-                  <p className="mt-1 text-slate-600">{v.b}</p>
+                  <h2 className="font-serif text-xl text-ink">{v.t}</h2>
+                  <p className="mt-1 text-ink-soft/80">{v.b}</p>
                 </div>
               </li>
             ))}

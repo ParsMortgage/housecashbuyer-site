@@ -6,8 +6,8 @@ import { cities } from "@/lib/cities";
 
 const init: FormState = { ok: false, message: "" };
 const input =
-  "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20";
-const label = "mb-1 block text-sm font-medium text-slate-700";
+  "w-full rounded-xl border border-line bg-white px-4 py-3 text-ink placeholder:text-ink-soft/40 transition focus:border-brass focus:outline-none focus:ring-4 focus:ring-brass/15";
+const label = "mb-1.5 block text-[0.8rem] font-medium tracking-wide text-ink-soft";
 
 function Honeypot() {
   return (
@@ -26,7 +26,7 @@ function Status({ state }: { state: FormState }) {
     <p
       role="status"
       aria-live="polite"
-      className={`rounded-lg px-4 py-3 text-sm ${state.ok ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}`}
+      className={`rounded-xl px-4 py-3 text-sm ${state.ok ? "bg-sand text-ink" : "bg-red-50 text-red-800"}`}
     >
       {state.message}
     </p>
@@ -38,7 +38,7 @@ function Submit({ pending, children }: { pending: boolean; children: React.React
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-lg bg-amber-500 px-6 py-3.5 text-base font-semibold text-slate-900 shadow-sm transition hover:bg-amber-400 disabled:opacity-60"
+      className="w-full rounded-full bg-ink px-6 py-4 text-base font-medium text-cream transition hover:bg-ink-soft disabled:opacity-60"
     >
       {pending ? "Sending…" : children}
     </button>
@@ -113,8 +113,8 @@ export function SellerForm({ defaultCity, source }: { defaultCity?: string; sour
         </div>
       </div>
       <Status state={state} />
-      <Submit pending={pending}>Get My Cash Offer</Submit>
-      <p className="text-center text-xs text-slate-500">No obligation. Your information stays private.</p>
+      <Submit pending={pending}>Get my cash offer →</Submit>
+      <p className="text-center text-xs text-ink-soft/60">No obligation. Your information stays private.</p>
     </form>
   );
 }
@@ -145,7 +145,7 @@ export function ContactForm() {
         <textarea id="c-message" name="message" defaultValue={v.message} rows={5} required className={input} />
       </div>
       <Status state={state} />
-      <Submit pending={pending}>Send Message</Submit>
+      <Submit pending={pending}>Send message</Submit>
     </form>
   );
 }
