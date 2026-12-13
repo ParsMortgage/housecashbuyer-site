@@ -10,7 +10,7 @@ Next.js website for House Cash Buyer: cash home buying in the GTA and Southern O
 - `sitemap.xml`, `robots.txt`, JSON-LD (LocalBusiness, FAQPage, Service, Breadcrumbs)
 
 ## Before launch
-1. Set the real phone number and email in `src/lib/site.ts`.
+1. Confirm the phone number and email in `src/lib/site.ts`.
 2. Configure lead delivery (see `.env.example`): Resend email and/or a webhook (Zapier, Make, CRM). Without it, leads are only written to the server log.
 3. Have a lawyer review the investor page wording for Ontario securities rules.
 

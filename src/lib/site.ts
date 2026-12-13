@@ -2,9 +2,8 @@ export const site = {
   name: "House Cash Buyer",
   domain: "housecashbuyer.ca",
   url: "https://housecashbuyer.ca",
-  // TODO: replace with the real business phone and email before launch
-  phone: "(416) 000-0000",
-  phoneHref: "tel:+14160000000",
+  phone: "(437) 525-2499",
+  phoneHref: "tel:+14375252499",
   email: "info@housecashbuyer.ca",
   region: "Southern Ontario",
   tagline: "Sell your house fast for cash in the GTA",
