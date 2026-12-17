@@ -5,6 +5,8 @@ import { SellerHero } from "@/components/Hero";
 import { Photo } from "@/components/Photo";
 import { Section, Heading, Steps, Situations, Faq, CtaBand, JsonLd } from "@/components/Sections";
 import { cities, getCity } from "@/lib/cities";
+import { marketSummary } from "@/lib/market";
+import { MarketSection } from "@/components/Market";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -36,6 +38,7 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
     { q: `Which parts of ${city.name} do you buy in?`, a: `All of ${city.name}, including ${city.neighbourhoods.join(", ")} and surrounding areas in ${city.region}.` },
     { q: "Are there fees or commissions?", a: "No commissions and no fees from us. You will use your own real estate lawyer to close, as with any Ontario sale." },
   ];
+  const market = marketSummary(city.slug);
   const nearby = cities.filter((c) => c.region === city.region && c.slug !== city.slug).slice(0, 4);
   const others = nearby.length ? nearby : cities.filter((c) => c.slug !== city.slug).slice(0, 4);
 
@@ -48,6 +51,7 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
         city={city.name}
         source={`area:${city.slug}`}
       />
+      {market && <MarketSection city={city.name} m={market} />}
       <Section>
         <div className="grid items-end gap-10 lg:grid-cols-2">
           <Heading eyebrow={city.name} title={`Selling your ${city.name} home, simplified`} />
