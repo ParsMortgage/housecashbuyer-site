@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-ink: #0d1b3e;
+  --color-ink-soft: #4a5578;
+  --color-cream: #ffffff;
+  --color-sand: #f7f5f2;
+  --color-line: #e7e8ee;
+  --color-brass: #f26419;
+  --color-brass-dark: #c94e0c;
+  --color-royal: #1f3a8a;
+  --color-sky: #eef3ff;
+  --color-sun: #ffb020;
+  --color-mint: #12a150;
+  --color-berry: #e0287d;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.eyebrow {
+  @apply text-sm font-bold tracking-wide text-brass;
+}
+
+.text-gradient {
+  @apply text-brass;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brass px-7 py-3.5 font-bold text-white shadow-md shadow-brass/25 transition hover:bg-brass-dark;
 }
