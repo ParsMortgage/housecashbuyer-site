@@ -6,6 +6,7 @@ import { Photo } from "@/components/Photo";
 import { Section, Heading, Steps, Situations, Faq, CtaBand, JsonLd } from "@/components/Sections";
 import { cities, getCity } from "@/lib/cities";
 import { site } from "@/lib/site";
+import { CityMarket } from "@/components/CityMarket";
 
 export function generateStaticParams() {
   return cities.map((c) => ({ city: c.slug }));
@@ -57,6 +58,7 @@ export default async function CityPage({ params }: PageProps<"/areas/[city]">) {
         </div>
         <Steps />
       </Section>
+      <CityMarket city={city} />
       <section className="bg-sand">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
           <div className="relative min-h-[380px] lg:min-h-full">
